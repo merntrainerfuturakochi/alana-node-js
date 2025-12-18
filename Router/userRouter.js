@@ -1,21 +1,11 @@
 const router=require('express').Router()
 const user=require('../model/userSchema')
-const { signupSection, getDatafromdataBase, getDatafromdataBaseInsingleData } = require('../controler/usercontroller')
+const { signupSection, getDatafromdataBase, getDatafromdataBaseInsingleData, getMyprofile } = require('../controler/usercontroller')
+const { verifyToken } = require('../Middleware/verify')
 router.post('/uploadData',signupSection)
-
 router.get('/getData',getDatafromdataBase)
-
 router.get('/getSingleData',getDatafromdataBaseInsingleData)
-router.get('/getSingleDataById/:userId',async(req,res)=>{
-    try{
-        console.log(req.params.userId);
-        
-let singleData=await user.findById(req.params.userId)
-res.status(200).json(singleData)
-    }catch(err){
-res.status(500).json(err)
-    }
-})
+router.get('/getSingleDataById/:userId',verifyToken,getMyprofile)
 
 router.put('/upadateData/:id',async(req,res)=>{
     try{

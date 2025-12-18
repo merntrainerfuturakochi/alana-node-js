@@ -30,4 +30,16 @@ res.status(500).json(err)
     }
 }
 
-module.exports={signupSection,getDatafromdataBase,getDatafromdataBaseInsingleData}
+async function getMyprofile(req,res){
+        try{
+            console.log(req.params.userId);
+            console.log(req.headers.token);
+            
+    let singleData=await user.findById(req.params.userId)
+    res.status(200).json(singleData)
+        }catch(err){
+    res.status(500).json(err)
+        }
+}
+
+module.exports={signupSection,getDatafromdataBase,getDatafromdataBaseInsingleData,getMyprofile}
